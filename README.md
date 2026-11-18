@@ -52,7 +52,7 @@ cp .env.example .env   # set VITE_API_BASE_URL if the server isn't on localhost:
 npm run dev
 ```
 
-Open the URL Vite prints (usually http://localhost:5173). Shows your recorded sessions
+Open http://localhost:5100. Shows your recorded sessions
 most-recent-first; click one to see its heart rate chart, time spent over the
 configured limit, max/average heart rate, and the limit itself is editable under
 Settings.
