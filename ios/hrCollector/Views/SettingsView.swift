@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @AppStorage(SettingsKeys.serverBaseURL) private var serverBaseURL: String = ""
+    @AppStorage(SettingsKeys.serverBaseURL) private var serverBaseURL: String = SettingsKeys.defaultServerBaseURL
     @AppStorage(SettingsKeys.selectedUserId) private var selectedUserId: String = ""
     @Environment(\.dismiss) private var dismiss
 
@@ -21,7 +21,7 @@ struct SettingsView: View {
                         .autocorrectionDisabled()
                 }
                 Section {
-                    Text("Enter your Mac's LAN IP and the port the server is running on (default 4000). Both devices need to be on the same Wi-Fi network.")
+                    Text("Defaults to the hosted server. Only change this if you want to point at a server running locally on a Mac instead (its LAN IP and port, e.g. http://192.168.1.23:4000) — both devices would need to be on the same Wi-Fi network for that.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

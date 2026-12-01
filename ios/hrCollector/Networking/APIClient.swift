@@ -19,7 +19,7 @@ final class APIClient {
     private let session = URLSession(configuration: .default)
 
     private var baseURL: URL? {
-        URL(string: UserDefaults.standard.string(forKey: SettingsKeys.serverBaseURL) ?? "")
+        URL(string: UserDefaults.standard.string(forKey: SettingsKeys.serverBaseURL) ?? SettingsKeys.defaultServerBaseURL)
     }
 
     private lazy var encoder: JSONEncoder = {
@@ -108,6 +108,9 @@ final class APIClient {
 
 enum SettingsKeys {
     static let serverBaseURL = "serverBaseURL"
+    /// The hosted server, used until/unless someone overrides it in
+    /// Settings (e.g. to point at a Mac running the server locally).
+    static let defaultServerBaseURL = "https://hrcollector-server-53e1db88c770.herokuapp.com"
     /// The id of the user (from /api/users) this phone's HealthKit data
     /// should be uploaded as.
     static let selectedUserId = "selectedUserId"
