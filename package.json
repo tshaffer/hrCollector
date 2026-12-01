@@ -1,0 +1,12 @@
+{
+  "name": "hrcollector",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix server install && npm --prefix server run build",
+    "start": "node server/dist/index.js"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}
