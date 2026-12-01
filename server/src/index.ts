@@ -1,6 +1,9 @@
 import "dotenv/config";
 import cors from "cors";
 import express from "express";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { connectToDatabase } from "./db.js";
 import { SessionModel } from "./models/Session.js";
 import { SettingsModel, getSettings } from "./models/Settings.js";
@@ -100,6 +103,20 @@ async function main() {
   app.use("/api/sessions", sessionsRouter);
   app.use("/api/settings", settingsRouter);
   app.use("/api/segments", segmentsRouter);
+
+  // The built web viewer (web/dist), when present — on Heroku the build
+  // step creates it, so one dyno serves both the API and the viewer.
+  // Locally it's usually absent and the viewer runs under Vite instead.
+  const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../web/dist");
+  if (existsSync(webDist)) {
+    app.use(express.static(webDist));
+    // Client-side routes (e.g. /sessions/:id) all load the app shell.
+    app.get("*", (req, res, next) => {
+      if (req.path.startsWith("/api/") || req.path === "/health") return next();
+      res.sendFile(path.join(webDist, "index.html"));
+    });
+    console.log(`[server] serving the web viewer from ${webDist}`);
+  }
 
   app.listen(PORT, HOST, () => {
     console.log(`[server] listening on http://${HOST}:${PORT}`);

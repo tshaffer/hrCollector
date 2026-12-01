@@ -1,6 +1,9 @@
 import type { Segment, SessionDetail, SessionSummary, Settings, User } from "../types";
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4100";
+// A production build is served by the API server itself, so it calls the
+// API on its own origin; the Vite dev server calls the local API on 4100
+// (or whatever web/.env's VITE_API_BASE_URL says).
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://localhost:4100" : "");
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${BASE_URL}${path}`, {
